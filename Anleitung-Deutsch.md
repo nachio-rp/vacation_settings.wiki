@@ -1,0 +1,100 @@
+# Anleitung (Deutsch)
+
+[Zur englischen Anleitung](Guide-English) | [Start](Home)
+
+Mit **Urlaubseinstellungen** legst du einmal fest, was im Urlaub passieren soll. Danach genügt ein Schalter.
+
+- **Heizkörper** werden auf eine feste Temperatur gestellt (pro Gerät einstellbar). Ändert jemand die Temperatur, setzt die Integration sie sofort zurück.
+- **Steckdosen** werden in einem festen Zustand gehalten (ein oder aus).
+- **Automationen** werden deaktiviert. Am Ende werden nur die wieder aktiviert, die vorher aktiv waren.
+
+Für jede dieser drei Gruppen gibt es ein eigenes **Ende**. Am Ende einer Gruppe wird der ursprüngliche Zustand wiederhergestellt.
+
+## 1. Installation
+
+1. HACS öffnen, oben rechts die drei Punkte, dann **Benutzerdefinierte Repositories**.
+2. Als Repository `https://github.com/nachio-rp/vacation_settings` eintragen, Typ **Integration** wählen und hinzufügen.
+3. „Urlaubseinstellungen“ in HACS installieren und Home Assistant neu starten.
+4. Einstellungen → Geräte & Dienste → **Integration hinzufügen** → „Urlaubseinstellungen“ wählen.
+
+Danach erscheint die Integration in der Liste:
+
+![Integration in Geräte & Dienste](images/01-integration.jpg)
+
+## 2. Geräte auswählen
+
+Klicke auf das **Zahnrad** (Konfigurieren). Es öffnet sich das Menü:
+
+![Menü der Optionen](images/02-options-menu.jpg)
+
+Wähle nacheinander die drei Gruppen. Am Ende wählst du **Speichern und beenden**. Erst dann gelten deine Änderungen.
+
+### Heizkörper
+
+Wähle alle Heizkörper (`climate`-Geräte), die im Urlaub eine feste Temperatur bekommen sollen, und bestätige mit **OK**.
+
+![Heizkörper auswählen](images/03-heaters.jpg)
+
+Danach fragt die Integration für **jeden** Heizkörper die Urlaubstemperatur ab. Die Eingabe ist mit dem bisher gespeicherten Wert vorbelegt, du kannst sie also später jederzeit hier ansehen und ändern. Der erlaubte Bereich richtet sich nach dem Gerät.
+
+![Urlaubstemperatur](images/04-heater-temperature.jpg)
+
+### Steckdosen
+
+Wähle die Steckdosen (Schalter oder Lampen).
+
+![Steckdosen auswählen](images/05-sockets.jpg)
+
+Lege für jede Steckdose fest, ob sie im Urlaub **an** oder **aus** sein soll.
+
+![Zustand der Steckdose](images/06-socket-state.jpg)
+
+### Automationen
+
+Wähle die Automationen, die im Urlaub deaktiviert werden sollen. Am Ende werden nur die wieder eingeschaltet, die vorher aktiv waren.
+
+![Automationen auswählen](images/07-automations.jpg)
+
+## 3. Den Urlaub planen und starten
+
+Öffne in Geräte & Dienste das Gerät **Urlaubseinstellungen**. Dort stehen alle Bedienelemente:
+
+![Geräteseite](images/08-device-page.jpg)
+
+| Element | Funktion |
+|---|---|
+| **Urlaubsmodus** (Schalter) | Ein = der Urlaub gilt. Aus = **Abbruch**, alles wird wie nach einem regulären Ende wiederhergestellt. |
+| **Start** | Gemeinsamer Beginn (Datum und Uhrzeit). Leer = sofort beim Einschalten. |
+| **Ende Heizkörper / Steckdosen / Automationen** | Jeweils ein eigenes Ende. Leer = gilt, bis du den Schalter ausschaltest. |
+| **Ende … löschen** (Buttons) | Leeren das jeweilige Ende. |
+| **Status** (Sensor) | `inactive`, `scheduled`, `active` oder `finished`. |
+
+Ablauf:
+
+1. Start und die gewünschten Enden eintragen.
+2. **Urlaubsmodus** einschalten. Liegt der Start in der Zukunft, steht der Status auf *geplant* und an den Geräten ändert sich nichts.
+3. Zum Start werden die Regeln angewendet. Zum Ende jeder Gruppe stellt die Integration die ursprünglichen Werte wieder her.
+4. Zum vorzeitigen Abbruch schaltest du **Urlaubsmodus** aus.
+
+### Datum und Uhrzeit eingeben
+
+Die Datumsauswahl von Home Assistant speichert zuerst das Datum mit 00:00 Uhr. Stelle danach die Uhrzeit in den Feldern **hh** und **mm** ein. Ein Ende sollte nach dem Start liegen. Sonst ist diese Gruppe nicht aktiv, und der Status-Sensor zeigt das im Attribut `invalid_end` an.
+
+## 4. Verhalten im Detail
+
+- Die Originalwerte (Temperatur, Zustand, Automation an/aus) werden gespeichert und überstehen Neustarts.
+- Ist ein Gerät beim Start nicht erreichbar, wird die Regel angewendet, sobald es wieder verfügbar ist.
+- Ist ein Gerät am Ende nicht erreichbar, versucht die Integration die Wiederherstellung später erneut.
+- **Schleifenschutz:** Muss ein Gerät mehr als 5-mal in 5 Minuten korrigiert werden, pausiert die Integration 2 Minuten und schreibt eine Warnung ins Log. Meist ändert dann ein anderes System das Gerät zurück.
+- Heizkörper-Temperaturen werden auf den erlaubten Bereich des Geräts begrenzt.
+- Entfernst du die Integration, wird alles wiederhergestellt.
+
+## 5. Häufige Fragen
+
+**Kann ich die Temperatur später ändern?** Ja: Konfigurieren → Heizkörper → OK. Die Temperatur ist vorbelegt. Danach **Speichern und beenden**.
+
+**Das Ende wird nicht übernommen.** Prüfe, ob Datum und Uhrzeit gesetzt sind und das Ende nach dem Start liegt (Attribut `invalid_end` des Status-Sensors).
+
+**Ein Gerät schaltet sich nicht zurück.** Schaue ins Log. Ist das Gerät zum Endzeitpunkt nicht erreichbar, versucht die Integration es später erneut.
+
+**Tipp:** Probiere die Integration zuerst mit Testgeräten aus (eine Steckdose, ein Heizkörper, eine harmlose Automation).
