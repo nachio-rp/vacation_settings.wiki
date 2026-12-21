@@ -67,7 +67,10 @@ Wähle die Automationen, die im Urlaub deaktiviert werden sollen. Am Ende werden
 | **Start** | Gemeinsamer Beginn (Datum und Uhrzeit). Leer = sofort beim Einschalten. |
 | **Ende Heizkörper / Steckdosen / Automationen** | Jeweils ein eigenes Ende. Leer = gilt, bis du den Schalter ausschaltest. |
 | **Ende … löschen** (Buttons) | Leeren das jeweilige Ende. |
-| **Status** (Sensor) | `inactive`, `scheduled`, `active` oder `finished`. |
+| **Status** (Sensor) | `inactive`, `scheduled`, `active`, `paused` oder `finished`. |
+| **Dauer der Unterbrechung** (Regler) | 0,5 bis 20 Stunden in Halbstundenschritten. |
+| **Urlaub unterbrechen** (Schalter) | Ein = der Urlaub wird für die eingestellte Dauer unterbrochen. Aus = sofort zurück in den Urlaub. |
+| **Unterbrechung bis** (Sensor) | Ende der laufenden Unterbrechung, sonst leer. |
 
 Ablauf:
 
@@ -80,7 +83,35 @@ Ablauf:
 
 Die Datumsauswahl von Home Assistant speichert zuerst das Datum mit 00:00 Uhr. Stelle danach die Uhrzeit in den Feldern **hh** und **mm** ein. Ein Ende sollte nach dem Start liegen. Sonst ist diese Gruppe nicht aktiv, und der Status-Sensor zeigt das im Attribut `invalid_end` an.
 
-## 4. Verhalten im Detail
+## 4. Den Urlaub kurz unterbrechen
+
+Du willst zwischendurch Strom, Heizung oder Automationen nutzen, zum Beispiel im Büro? Dann musst du den Urlaub nicht abbrechen:
+
+1. Am Regler **Dauer der Unterbrechung** die Stunden wählen (bis 20).
+2. **Urlaub unterbrechen** einschalten.
+
+![Urlaub unterbrechen aus](images/09-pause-off.jpg)
+
+Für die gewählte Zeit gilt dann:
+
+- **Heizkörper** haben wieder ihre ursprüngliche Temperatur und werden nicht zurückgesetzt.
+- **Steckdosen** sind eingeschaltet.
+- **Automationen**, die vorher aktiv waren, sind wieder aktiviert. Sie werden **nicht nachträglich ausgeführt**, sondern erst beim nächsten echten Auslöser. Ist eine gerade fällig, läuft sie normal.
+
+Der Status zeigt *Unterbrochen*, und der Sensor **Unterbrechung bis** nennt das Ende:
+
+![Urlaub unterbrochen](images/10-paused.jpg)
+
+Nach Ablauf der Zeit gilt wieder der Urlaub. Zum früheren Zurückkehren schaltest du **Urlaub unterbrechen** wieder aus.
+
+Gut zu wissen:
+
+- Die Originalwerte von vor dem Urlaub bleiben erhalten. Das echte Ende des Urlaubs stellt also weiterhin den Zustand von vor dem Urlaub wieder her.
+- Die Unterbrechung überlebt einen Neustart von Home Assistant.
+- Sie lässt sich nur starten, solange der Urlaub aktiv ist. Schaltest du den **Urlaubsmodus** aus, endet auch die Unterbrechung.
+- Änderst du den Regler während einer Unterbrechung, läuft die Dauer ab diesem Moment neu.
+
+## 5. Verhalten im Detail
 
 - Die Originalwerte (Temperatur, Zustand, Automation an/aus) werden gespeichert und überstehen Neustarts.
 - Ist ein Gerät beim Start nicht erreichbar, wird die Regel angewendet, sobald es wieder verfügbar ist.
@@ -89,7 +120,7 @@ Die Datumsauswahl von Home Assistant speichert zuerst das Datum mit 00:00 Uhr. S
 - Heizkörper-Temperaturen werden auf den erlaubten Bereich des Geräts begrenzt.
 - Entfernst du die Integration, wird alles wiederhergestellt.
 
-## 5. Häufige Fragen
+## 6. Häufige Fragen
 
 **Kann ich die Temperatur später ändern?** Ja: Konfigurieren → Heizkörper → OK. Die Temperatur ist vorbelegt. Danach **Speichern und beenden**.
 
