@@ -83,6 +83,18 @@ Ablauf:
 
 Die Datumsauswahl von Home Assistant speichert zuerst das Datum mit 00:00 Uhr. Stelle danach die Uhrzeit in den Feldern **hh** und **mm** ein. Ein Ende sollte nach dem Start liegen. Sonst ist diese Gruppe nicht aktiv, und der Status-Sensor zeigt das im Attribut `invalid_end` an.
 
+### Countdown: Wann geht es los, wie lange noch?
+
+Zwei Sensoren zeigen die Restzeit:
+
+- **Urlaub beginnt in**: Zeit bis zum Start. Leer, wenn nichts geplant ist.
+- **Urlaub endet in**: Zeit bis zum **letzten** der drei Enden. Fehlt bei einem ausgewählten Bereich das Ende, steht dort *bis auf Widerruf*.
+
+![Countdown auf der Geräteseite](images/11-countdown.jpg)
+
+Unter **Konfigurieren** → **Countdown-Anzeige** wählst du, ob Tage, Stunden, Minuten und Sekunden angezeigt werden. Danach **Speichern und beenden**. Ohne Sekunden wird die Anzeige alle paar Sekunden geprüft. Mit Sekunden schreibt der Sensor jede Sekunde einen neuen Wert in den Verlauf.
+
+![Einheiten wählen](images/12-countdown-options.jpg)
 ## 4. Den Urlaub kurz unterbrechen
 
 Du willst zwischendurch Strom, Heizung oder Automationen nutzen, zum Beispiel im Büro? Dann musst du den Urlaub nicht abbrechen:

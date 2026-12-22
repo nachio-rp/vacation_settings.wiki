@@ -83,6 +83,18 @@ Steps:
 
 The Home Assistant date picker first saves the date with 00:00. Then set the time in the **hh** and **mm** fields. An end should be after the start. Otherwise that group is not active, and the status sensor shows it in the `invalid_end` attribute.
 
+### Countdown: when does it start, how long is left?
+
+Two sensors show the remaining time:
+
+- **Vacation starts in**: time until the start. Empty if nothing is scheduled.
+- **Vacation ends in**: time until the **last** of the three ends. If a selected category has no end, it shows *until cancelled*.
+
+![Countdown on the device page](images/11-countdown.jpg)
+
+Under **Configure** → **Countdown display** you choose whether days, hours, minutes and seconds are shown. Then **Save and finish**. With seconds, the sensor writes a new value to the history every second. (The screenshots show the German user interface.)
+
+![Choose the units](images/12-countdown-options.jpg)
 ## 4. Interrupting the vacation for a while
 
 Want to use power, heating or automations in between, for example in the office? You do not have to cancel the vacation:
