@@ -14,8 +14,8 @@ Für jede dieser drei Gruppen gibt es ein eigenes **Ende**. Am Ende einer Gruppe
 
 1. HACS öffnen, oben rechts die drei Punkte, dann **Benutzerdefinierte Repositories**.
 2. Als Repository `https://github.com/nachio-rp/vacation_settings` eintragen, Typ **Integration** wählen und hinzufügen.
-3. „Urlaubseinstellungen“ in HACS installieren und Home Assistant neu starten.
-4. Einstellungen → Geräte & Dienste → **Integration hinzufügen** → „Urlaubseinstellungen“ wählen.
+3. „Vacation settings“ in HACS installieren und Home Assistant neu starten.
+4. Einstellungen → Geräte & Dienste → **Integration hinzufügen** → „Vacation settings“ wählen.
 
 Danach erscheint die Integration in der Liste:
 
@@ -57,7 +57,7 @@ Wähle die Automationen, die im Urlaub deaktiviert werden sollen. Am Ende werden
 
 ## 3. Den Urlaub planen und starten
 
-Öffne in Geräte & Dienste das Gerät **Urlaubseinstellungen**. Dort stehen alle Bedienelemente:
+Öffne in Geräte & Dienste das Gerät **Vacation settings**. Dort stehen alle Bedienelemente:
 
 ![Geräteseite](images/08-device-page.jpg)
 
