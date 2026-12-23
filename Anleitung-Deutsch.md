@@ -123,6 +123,12 @@ Gut zu wissen:
 - Sie lässt sich nur starten, solange der Urlaub aktiv ist. Schaltest du den **Urlaubsmodus** aus, endet auch die Unterbrechung.
 - Änderst du den Regler während einer Unterbrechung, läuft die Dauer ab diesem Moment neu.
 
+### Wie lange gilt die Unterbrechung noch?
+
+Der Sensor **Unterbrechung endet in** zählt die Restzeit herunter, in denselben Einheiten wie die Urlaubs-Countdowns. Läuft keine Unterbrechung, ist er leer (*Unbekannt*).
+
+![Restzeit der Unterbrechung](images/13-pause-countdown.jpg)
+
 ## 5. Verhalten im Detail
 
 - Die Originalwerte (Temperatur, Zustand, Automation an/aus) werden gespeichert und überstehen Neustarts.

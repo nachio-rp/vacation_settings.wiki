@@ -123,6 +123,12 @@ Good to know:
 - It can only be started while the vacation is active. If you switch **Vacation mode** off, the interruption ends too.
 - If you change the slider during an interruption, the duration restarts from that moment.
 
+### How long does the interruption still last?
+
+The **Interruption ends in** sensor counts down the remaining time, in the same units as the vacation countdowns. Without an interruption it is empty (*unknown*).
+
+![Time left of the interruption](images/13-pause-countdown.jpg)
+
 ## 5. Behavior in detail
 
 - The original values (temperature, state, automation on/off) are stored and survive restarts.
